@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tanishq Jain — portfolio
 
-## Getting Started
+Next.js 16 + Tailwind v4. Light/dark theme with the [Symbiote](https://github.com/vishalx0707/symbiote) toggle (MIT, Vishal Kaithoju).
 
-First, run the development server:
+## Run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/lib/data.ts` — all résumé text: experience, projects, achievements, skills, education, links.
+  `{volcano}`, `{os}` and `{osOrgs}` in experience text are filled with live GitHub counts.
+- `public/banner.mp4` — the looping banner video. `public/Tanishq_Jain_Resume.pdf` — the résumé the buttons link to.
+- `public/projects/<repo-name-lowercase>.webp` — project card screenshots (about 1.6:1). Replace the README captures with real app screenshots whenever you have them.
+- `public/jecrc.png` — education logo.
+- `src/app/globals.css` — light and dark colours (`--bg`, `--fg`, `--muted`, …).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Live GitHub data
 
-## Learn More
+`src/lib/github.ts` fetches merged PRs, organisations, repo info and the contribution graph, cached for an hour.
+Optional: set `GITHUB_TOKEN` (a token with no scopes is enough) to raise GitHub's rate limit.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to a GitHub repo and import it on Vercel — no settings needed.
