@@ -330,7 +330,9 @@ function Activity({ contrib }: { contrib: Contributions }) {
   };
   const labels = weeks.map((w, i) => {
     const m = monthOf(w);
-    return m >= 0 && (i === 0 || m !== monthOf(weeks[i - 1])) ? months[m] : "";
+    // the first month gets a label only if it has room before the next one
+    const starts = i === 0 ? weeks.length > 2 && monthOf(weeks[2]) === m : m !== monthOf(weeks[i - 1]);
+    return m >= 0 && starts ? months[m] : "";
   });
   return (
     <div className="mt-10">
