@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Command = { id: string; label: string; group: string; hint?: string; run: () => void };
 
@@ -86,11 +86,16 @@ export function CommandPalette({ sections, email, github, linkedin, resume }: Pr
 function Dialog({ commands, onClose }: { commands: Command[]; onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return q ? commands.filter((c) => `${c.group} ${c.label} ${c.hint ?? ""}`.toLowerCase().includes(q)) : commands;
   }, [commands, query]);
+
+  useEffect(() => {
+    list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [index, results]);
 
   const choose = (c?: Command) => {
     if (!c) return;
@@ -130,7 +135,7 @@ function Dialog({ commands, onClose }: { commands: Command[]; onClose: () => voi
           placeholder="Search for a command to run..."
           className="w-full border-b border-line bg-transparent px-4 py-3.5 text-sm outline-none placeholder:text-subtle"
         />
-        <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
+        <ul ref={list} className="max-h-80 overflow-y-auto p-2" role="listbox">
           {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-subtle">No results</li>}
           {results.map((c, i) => (
             <li key={c.id}>
