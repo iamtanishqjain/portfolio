@@ -11,6 +11,8 @@ export function SideIndex({ sections }: { sections: { id: string; label: string 
       const line = window.innerHeight * 0.35;
       let current: string | null = null;
       for (const el of els) if (el.getBoundingClientRect().top <= line) current = el.id;
+      // the last section can be too short to ever reach the line
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = els.at(-1)?.id ?? current;
       setActive(current);
     };
     update();
