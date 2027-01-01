@@ -54,7 +54,7 @@ export function CommandPalette({ sections, email, github, linkedin, resume }: Pr
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((o) => !o);
-      }
+      } else if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -123,8 +123,7 @@ function Dialog({ commands, onClose }: { commands: Command[]; onClose: () => voi
             setIndex(0);
           }}
           onKeyDown={(e) => {
-            if (e.key === "Escape") onClose();
-            else if (e.key === "ArrowDown") {
+            if (e.key === "ArrowDown") {
               e.preventDefault();
               setIndex((i) => Math.min(i + 1, results.length - 1));
             } else if (e.key === "ArrowUp") {
